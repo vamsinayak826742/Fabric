@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Dynamic Copy Activity Pipeline_parameter"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "62e95275-5433-8a74-448b-1d36ce20486b"
+  }
+}

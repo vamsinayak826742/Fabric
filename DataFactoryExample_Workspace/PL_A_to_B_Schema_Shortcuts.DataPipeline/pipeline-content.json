@@ -1,0 +1,30 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "NB_Test_A_to_B",
+        "type": "TridentNotebook",
+        "state": "Inactive",
+        "onInactiveMarkAs": "Succeeded",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "3e11b444-3544-42af-8273-1f99ddacaec2",
+          "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+        }
+      }
+    ],
+    "variables": {
+      "status": {
+        "type": "String",
+        "defaultValue": "start"
+      }
+    }
+  }
+}

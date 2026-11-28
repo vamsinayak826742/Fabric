@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "DF_Append"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "57e6e77b-09ba-9b01-4525-87fe2e123b40"
+  }
+}

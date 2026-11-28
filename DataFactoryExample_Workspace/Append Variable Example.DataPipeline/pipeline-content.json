@@ -1,0 +1,73 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "Iterator",
+        "type": "ForEach",
+        "dependsOn": [],
+        "typeProperties": {
+          "items": {
+            "value": "@pipeline().parameters.UserInput",
+            "type": "Expression"
+          },
+          "isSequential": true,
+          "activities": [
+            {
+              "name": "Append variable",
+              "type": "AppendVariable",
+              "dependsOn": [],
+              "typeProperties": {
+                "variableName": "Names",
+                "value": {
+                  "value": "@item()",
+                  "type": "Expression"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Set variable1",
+        "type": "SetVariable",
+        "dependsOn": [
+          {
+            "activity": "Iterator",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "variableName": "output",
+          "value": {
+            "value": "@variables('Names')",
+            "type": "Expression"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "UserInput": {
+        "type": "array",
+        "defaultValue": [
+          "Ram",
+          "Sita",
+          "Ravi"
+        ]
+      }
+    },
+    "variables": {
+      "Names": {
+        "type": "Array"
+      },
+      "output": {
+        "type": "Array"
+      }
+    }
+  }
+}

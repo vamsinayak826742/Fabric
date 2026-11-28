@@ -1,0 +1,112 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@pipeline().parameters.FileNames",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "Copy",
+              "typeProperties": {
+                "source": {
+                  "type": "BinarySource",
+                  "formatSettings": {
+                    "type": "BinaryReadSettings"
+                  },
+                  "storeSettings": {
+                    "type": "HttpReadSettings",
+                    "requestMethod": "GET"
+                  },
+                  "datasetSettings": {
+                    "type": "Binary",
+                    "typeProperties": {
+                      "location": {
+                        "type": "HttpServerLocation",
+                        "relativeUrl": {
+                          "value": "@item()",
+                          "type": "Expression"
+                        }
+                      }
+                    },
+                    "externalReferences": {
+                      "connection": "44532477-8e54-413a-9f3e-7aca3459ea6d"
+                    },
+                    "annotations": []
+                  }
+                },
+                "sink": {
+                  "type": "BinarySink",
+                  "storeSettings": {
+                    "type": "LakehouseWriteSettings"
+                  },
+                  "datasetSettings": {
+                    "type": "Binary",
+                    "typeProperties": {
+                      "location": {
+                        "type": "LakehouseLocation",
+                        "folderPath": "CopyMultipleFiles_parameters",
+                        "fileName": {
+                          "value": "@last(split(item(), '/'))",
+                          "type": "Expression"
+                        }
+                      }
+                    },
+                    "connectionSettings": {
+                      "name": "DF_Lakehouse",
+                      "properties": {
+                        "type": "Lakehouse",
+                        "typeProperties": {
+                          "artifactId": "054efdc2-1a56-98b0-4e9d-0da38b100483",
+                          "workspaceId": "00000000-0000-0000-0000-000000000000",
+                          "rootFolder": "Files"
+                        },
+                        "externalReferences": {
+                          "connection": "1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d"
+                        },
+                        "annotations": []
+                      }
+                    },
+                    "annotations": []
+                  }
+                },
+                "enableStaging": false
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Copy Multiple Files",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "Handle Multiple Files",
+        "dependsOn": []
+      }
+    ],
+    "parameters": {
+      "FileNames": {
+        "type": "array",
+        "defaultValue": [
+          "anshlambagit/Fabric-Tutorial/refs/heads/main/Data/AdventureWorks_Customers.csv",
+          "anshlambagit/Fabric-Tutorial/refs/heads/main/Data/AdventureWorks_Calendar.csv",
+          "anshlambagit/Fabric-Tutorial/refs/heads/main/Data/AdventureWorks_Product_Categories.csv",
+          "anshlambagit/Fabric-Tutorial/refs/heads/main/Data/AdventureWorks_Product_Subcategories.csv",
+          "anshlambagit/Fabric-Tutorial/refs/heads/main/Data/AdventureWorks_Products.csv",
+          "anshlambagit/Fabric-Tutorial/refs/heads/main/Data/AdventureWorks_Returns.csv",
+          "anshlambagit/Fabric-Tutorial/refs/heads/main/Data/AdventureWorks_Sales_2016.csv",
+          "anshlambagit/Fabric-Tutorial/refs/heads/main/Data/AdventureWorks_Sales_2017.csv",
+          "anshlambagit/Fabric-Tutorial/refs/heads/main/Data/AdventureWorks_Territories.csv"
+        ]
+      }
+    }
+  }
+}

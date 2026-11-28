@@ -1,0 +1,60 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "If Condition",
+        "type": "IfCondition",
+        "dependsOn": [],
+        "typeProperties": {
+          "expression": {
+            "value": "@equals(pipeline().parameters.FileName, 'Fabric.pdf')",
+            "type": "Expression"
+          },
+          "ifFalseActivities": [
+            {
+              "name": "Set False variable",
+              "type": "SetVariable",
+              "dependsOn": [],
+              "policy": {
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "variableName": "False",
+                "value": "False"
+              }
+            }
+          ],
+          "ifTrueActivities": [
+            {
+              "name": "Set True variable",
+              "type": "SetVariable",
+              "dependsOn": [],
+              "policy": {
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "variableName": "True",
+                "value": "True"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "parameters": {
+      "FileName": {
+        "type": "string"
+      }
+    },
+    "variables": {
+      "True": {
+        "type": "String"
+      },
+      "False": {
+        "type": "String"
+      }
+    }
+  }
+}

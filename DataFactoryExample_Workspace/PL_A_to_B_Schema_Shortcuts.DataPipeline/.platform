@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_A_to_B_Schema_Shortcuts"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a0a0411a-1d90-9475-4d81-1fba845009d9"
+  }
+}

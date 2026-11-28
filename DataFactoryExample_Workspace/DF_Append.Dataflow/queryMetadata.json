@@ -1,0 +1,37 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "DF_Append",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "AdventureWorks_Sales_2016 csv": {
+      "queryId": "4a2c47ec-aae5-4ca5-be68-5874f81a526e",
+      "queryName": "AdventureWorks_Sales_2016 csv"
+    },
+    "AdventureWorks_Sales_2017 csv": {
+      "queryId": "389b49da-22a8-48e0-a227-c0804863d872",
+      "queryName": "AdventureWorks_Sales_2017 csv"
+    },
+    "Append": {
+      "queryId": "5970d6cf-2b63-4f33-b17c-dafef89fd2d2",
+      "queryName": "Append",
+      "loadEnabled": false
+    },
+    "Append_DataDestination": {
+      "queryId": "6ccdf655-f9a2-492a-b4fd-154541f52e6a",
+      "queryName": "Append_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"32f18a1d-7379-44dc-9ef8-f0b44d2967e4\",\"DatasourceId\":\"1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d\"}"
+    }
+  ]
+}

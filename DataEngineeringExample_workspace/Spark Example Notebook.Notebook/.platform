@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "Spark Example Notebook"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ed71d2fd-2e20-825d-438b-a707b6078820"
+  }
+}

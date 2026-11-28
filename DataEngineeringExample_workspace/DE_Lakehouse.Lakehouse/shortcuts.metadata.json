@@ -1,0 +1,206 @@
+[
+  {
+    "name": "Schedule_Sales",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Schedule_Sales",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "merge_notebook",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/merge_notebook",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "Merge",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Merge",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "Employee_Stage",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Employee_Stage",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "Employee",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Employee",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "Customers",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Customers",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "append_notebook",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/append_notebook",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "Append",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/dbo/Append",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "static_copy",
+    "path": "/Files",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Files/static_copy",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "Script",
+    "path": "/Files",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Files/Script",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "IngestDatafromsqldatabase",
+    "path": "/Files",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Files/IngestDatafromsqldatabase",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "IngestADLSwitch",
+    "path": "/Files",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Files/IngestADLSwitch",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "Dynamic_Copy",
+    "path": "/Files",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Files/Dynamic_Copy",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "Different types of files",
+    "path": "/Files",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Files/Different types of files",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "CopyMultipleFiles_parameters",
+    "path": "/Files",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Files/CopyMultipleFiles_parameters",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "CopyMultipleFiles_LookupActivity",
+    "path": "/Files",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Files/CopyMultipleFiles_LookupActivity",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  },
+  {
+    "name": "ADLSoneFile",
+    "path": "/Files",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Files/ADLSoneFile",
+        "itemId": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+        "workspaceId": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb"
+      }
+    }
+  }
+]

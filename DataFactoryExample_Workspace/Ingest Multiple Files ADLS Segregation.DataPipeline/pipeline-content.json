@@ -1,0 +1,795 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@activity('Files Info').output.childItems",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "Switch",
+              "typeProperties": {
+                "on": {
+                  "value": "@last(split(item().name,'.'))",
+                  "type": "Expression"
+                },
+                "cases": [
+                  {
+                    "value": "pdf",
+                    "activities": [
+                      {
+                        "type": "Copy",
+                        "typeProperties": {
+                          "source": {
+                            "type": "BinarySource",
+                            "formatSettings": {
+                              "type": "BinaryReadSettings"
+                            },
+                            "storeSettings": {
+                              "type": "AzureBlobFSReadSettings",
+                              "recursive": true
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "AzureBlobFSLocation",
+                                  "fileSystem": "source",
+                                  "folderPath": "Different Types of files",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "externalReferences": {
+                                "connection": "8a6f054d-05a6-4036-b23a-45f0ede2f245"
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "sink": {
+                            "type": "BinarySink",
+                            "storeSettings": {
+                              "type": "AzureBlobStorageWriteSettings"
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "LakehouseLocation",
+                                  "folderPath": "IngestADLSwitch/PDF",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "connectionSettings": {
+                                "name": "DF_Lakehouse",
+                                "properties": {
+                                  "type": "Lakehouse",
+                                  "typeProperties": {
+                                    "artifactId": "054efdc2-1a56-98b0-4e9d-0da38b100483",
+                                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                                    "rootFolder": "Files"
+                                  },
+                                  "externalReferences": {
+                                    "connection": "1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d"
+                                  },
+                                  "annotations": []
+                                }
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "enableStaging": false
+                        },
+                        "policy": {
+                          "timeout": "0.12:00:00",
+                          "retry": 0,
+                          "retryIntervalInSeconds": 30,
+                          "secureInput": false,
+                          "secureOutput": false
+                        },
+                        "name": "Copy pdf data",
+                        "dependsOn": []
+                      }
+                    ]
+                  },
+                  {
+                    "value": "pptx",
+                    "activities": [
+                      {
+                        "type": "Copy",
+                        "typeProperties": {
+                          "source": {
+                            "type": "BinarySource",
+                            "formatSettings": {
+                              "type": "BinaryReadSettings"
+                            },
+                            "storeSettings": {
+                              "type": "AzureBlobFSReadSettings",
+                              "recursive": true
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "AzureBlobFSLocation",
+                                  "fileSystem": "source",
+                                  "folderPath": "Different Types of files",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "externalReferences": {
+                                "connection": "8a6f054d-05a6-4036-b23a-45f0ede2f245"
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "sink": {
+                            "type": "BinarySink",
+                            "storeSettings": {
+                              "type": "AzureBlobStorageWriteSettings"
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "LakehouseLocation",
+                                  "folderPath": "IngestADLSwitch/PPTX",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "connectionSettings": {
+                                "name": "DF_Lakehouse",
+                                "properties": {
+                                  "type": "Lakehouse",
+                                  "typeProperties": {
+                                    "artifactId": "054efdc2-1a56-98b0-4e9d-0da38b100483",
+                                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                                    "rootFolder": "Files"
+                                  },
+                                  "externalReferences": {
+                                    "connection": "1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d"
+                                  },
+                                  "annotations": []
+                                }
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "enableStaging": false
+                        },
+                        "policy": {
+                          "timeout": "0.12:00:00",
+                          "retry": 0,
+                          "retryIntervalInSeconds": 30,
+                          "secureInput": false,
+                          "secureOutput": false
+                        },
+                        "name": "Copy pptx data",
+                        "dependsOn": []
+                      }
+                    ]
+                  },
+                  {
+                    "value": "json",
+                    "activities": [
+                      {
+                        "type": "Copy",
+                        "typeProperties": {
+                          "source": {
+                            "type": "BinarySource",
+                            "formatSettings": {
+                              "type": "BinaryReadSettings"
+                            },
+                            "storeSettings": {
+                              "type": "AzureBlobFSReadSettings",
+                              "recursive": true
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "AzureBlobFSLocation",
+                                  "fileSystem": "source",
+                                  "folderPath": "Different Types of files",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "externalReferences": {
+                                "connection": "8a6f054d-05a6-4036-b23a-45f0ede2f245"
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "sink": {
+                            "type": "BinarySink",
+                            "storeSettings": {
+                              "type": "AzureBlobStorageWriteSettings"
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "LakehouseLocation",
+                                  "folderPath": "IngestADLSwitch/JSON",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "connectionSettings": {
+                                "name": "DF_Lakehouse",
+                                "properties": {
+                                  "type": "Lakehouse",
+                                  "typeProperties": {
+                                    "artifactId": "054efdc2-1a56-98b0-4e9d-0da38b100483",
+                                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                                    "rootFolder": "Files"
+                                  },
+                                  "externalReferences": {
+                                    "connection": "1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d"
+                                  },
+                                  "annotations": []
+                                }
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "enableStaging": false
+                        },
+                        "policy": {
+                          "timeout": "0.12:00:00",
+                          "retry": 0,
+                          "retryIntervalInSeconds": 30,
+                          "secureInput": false,
+                          "secureOutput": false
+                        },
+                        "name": "Copy json data",
+                        "dependsOn": []
+                      }
+                    ]
+                  },
+                  {
+                    "value": "jpg",
+                    "activities": [
+                      {
+                        "type": "Copy",
+                        "typeProperties": {
+                          "source": {
+                            "type": "BinarySource",
+                            "formatSettings": {
+                              "type": "BinaryReadSettings"
+                            },
+                            "storeSettings": {
+                              "type": "AzureBlobFSReadSettings",
+                              "recursive": true
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "AzureBlobFSLocation",
+                                  "fileSystem": "source",
+                                  "folderPath": "Different Types of files",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "externalReferences": {
+                                "connection": "8a6f054d-05a6-4036-b23a-45f0ede2f245"
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "sink": {
+                            "type": "BinarySink",
+                            "storeSettings": {
+                              "type": "AzureBlobStorageWriteSettings"
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "LakehouseLocation",
+                                  "folderPath": "IngestADLSwitch/JPG ",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "connectionSettings": {
+                                "name": "DF_Lakehouse",
+                                "properties": {
+                                  "type": "Lakehouse",
+                                  "typeProperties": {
+                                    "artifactId": "054efdc2-1a56-98b0-4e9d-0da38b100483",
+                                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                                    "rootFolder": "Files"
+                                  },
+                                  "externalReferences": {
+                                    "connection": "1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d"
+                                  },
+                                  "annotations": []
+                                }
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "enableStaging": false
+                        },
+                        "policy": {
+                          "timeout": "0.12:00:00",
+                          "retry": 0,
+                          "retryIntervalInSeconds": 30,
+                          "secureInput": false,
+                          "secureOutput": false
+                        },
+                        "name": "Copy JPG data",
+                        "dependsOn": []
+                      }
+                    ]
+                  },
+                  {
+                    "value": "docx",
+                    "activities": [
+                      {
+                        "type": "Copy",
+                        "typeProperties": {
+                          "source": {
+                            "type": "BinarySource",
+                            "formatSettings": {
+                              "type": "BinaryReadSettings"
+                            },
+                            "storeSettings": {
+                              "type": "AzureBlobFSReadSettings",
+                              "recursive": true
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "AzureBlobFSLocation",
+                                  "fileSystem": "source",
+                                  "folderPath": "Different Types of files",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "externalReferences": {
+                                "connection": "8a6f054d-05a6-4036-b23a-45f0ede2f245"
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "sink": {
+                            "type": "BinarySink",
+                            "storeSettings": {
+                              "type": "AzureBlobStorageWriteSettings"
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "LakehouseLocation",
+                                  "folderPath": "IngestADLSwitch/DOCX",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "connectionSettings": {
+                                "name": "DF_Lakehouse",
+                                "properties": {
+                                  "type": "Lakehouse",
+                                  "typeProperties": {
+                                    "artifactId": "054efdc2-1a56-98b0-4e9d-0da38b100483",
+                                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                                    "rootFolder": "Files"
+                                  },
+                                  "externalReferences": {
+                                    "connection": "1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d"
+                                  },
+                                  "annotations": []
+                                }
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "enableStaging": false
+                        },
+                        "policy": {
+                          "timeout": "0.12:00:00",
+                          "retry": 0,
+                          "retryIntervalInSeconds": 30,
+                          "secureInput": false,
+                          "secureOutput": false
+                        },
+                        "name": "Copy docx data",
+                        "dependsOn": []
+                      }
+                    ]
+                  },
+                  {
+                    "value": "png",
+                    "activities": [
+                      {
+                        "type": "Copy",
+                        "typeProperties": {
+                          "source": {
+                            "type": "BinarySource",
+                            "formatSettings": {
+                              "type": "BinaryReadSettings"
+                            },
+                            "storeSettings": {
+                              "type": "AzureBlobFSReadSettings",
+                              "recursive": true
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "AzureBlobFSLocation",
+                                  "fileSystem": "source",
+                                  "folderPath": "Different Types of files",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "externalReferences": {
+                                "connection": "8a6f054d-05a6-4036-b23a-45f0ede2f245"
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "sink": {
+                            "type": "BinarySink",
+                            "storeSettings": {
+                              "type": "AzureBlobStorageWriteSettings"
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "LakehouseLocation",
+                                  "folderPath": "IngestADLSwitch/PNG",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "connectionSettings": {
+                                "name": "DF_Lakehouse",
+                                "properties": {
+                                  "type": "Lakehouse",
+                                  "typeProperties": {
+                                    "artifactId": "054efdc2-1a56-98b0-4e9d-0da38b100483",
+                                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                                    "rootFolder": "Files"
+                                  },
+                                  "externalReferences": {
+                                    "connection": "1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d"
+                                  },
+                                  "annotations": []
+                                }
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "enableStaging": false
+                        },
+                        "policy": {
+                          "timeout": "0.12:00:00",
+                          "retry": 0,
+                          "retryIntervalInSeconds": 30,
+                          "secureInput": false,
+                          "secureOutput": false
+                        },
+                        "name": "Copy png data",
+                        "dependsOn": []
+                      }
+                    ]
+                  },
+                  {
+                    "value": "Xlsx",
+                    "activities": [
+                      {
+                        "type": "Copy",
+                        "typeProperties": {
+                          "source": {
+                            "type": "BinarySource",
+                            "formatSettings": {
+                              "type": "BinaryReadSettings"
+                            },
+                            "storeSettings": {
+                              "type": "AzureBlobFSReadSettings",
+                              "recursive": true
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "AzureBlobFSLocation",
+                                  "fileSystem": "source",
+                                  "folderPath": "Different Types of files",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "externalReferences": {
+                                "connection": "8a6f054d-05a6-4036-b23a-45f0ede2f245"
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "sink": {
+                            "type": "BinarySink",
+                            "storeSettings": {
+                              "type": "AzureBlobStorageWriteSettings"
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "LakehouseLocation",
+                                  "folderPath": "IngestADLSwitch/XLSX",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "connectionSettings": {
+                                "name": "DF_Lakehouse",
+                                "properties": {
+                                  "type": "Lakehouse",
+                                  "typeProperties": {
+                                    "artifactId": "054efdc2-1a56-98b0-4e9d-0da38b100483",
+                                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                                    "rootFolder": "Files"
+                                  },
+                                  "externalReferences": {
+                                    "connection": "1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d"
+                                  },
+                                  "annotations": []
+                                }
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "enableStaging": false
+                        },
+                        "policy": {
+                          "timeout": "0.12:00:00",
+                          "retry": 0,
+                          "retryIntervalInSeconds": 30,
+                          "secureInput": false,
+                          "secureOutput": false
+                        },
+                        "name": "Copy xlsx data",
+                        "dependsOn": []
+                      }
+                    ]
+                  },
+                  {
+                    "value": "txt",
+                    "activities": [
+                      {
+                        "type": "Copy",
+                        "typeProperties": {
+                          "source": {
+                            "type": "BinarySource",
+                            "formatSettings": {
+                              "type": "BinaryReadSettings"
+                            },
+                            "storeSettings": {
+                              "type": "AzureBlobFSReadSettings",
+                              "recursive": true
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "AzureBlobFSLocation",
+                                  "fileSystem": "source",
+                                  "folderPath": "Different Types of files",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "externalReferences": {
+                                "connection": "8a6f054d-05a6-4036-b23a-45f0ede2f245"
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "sink": {
+                            "type": "BinarySink",
+                            "storeSettings": {
+                              "type": "AzureBlobStorageWriteSettings"
+                            },
+                            "datasetSettings": {
+                              "type": "Binary",
+                              "typeProperties": {
+                                "location": {
+                                  "type": "LakehouseLocation",
+                                  "folderPath": "IngestADLSwitch/TXT",
+                                  "fileName": {
+                                    "value": "@item().name",
+                                    "type": "Expression"
+                                  }
+                                }
+                              },
+                              "connectionSettings": {
+                                "name": "DF_Lakehouse",
+                                "properties": {
+                                  "type": "Lakehouse",
+                                  "typeProperties": {
+                                    "artifactId": "054efdc2-1a56-98b0-4e9d-0da38b100483",
+                                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                                    "rootFolder": "Files"
+                                  },
+                                  "externalReferences": {
+                                    "connection": "1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d"
+                                  },
+                                  "annotations": []
+                                }
+                              },
+                              "annotations": []
+                            }
+                          },
+                          "enableStaging": false
+                        },
+                        "policy": {
+                          "timeout": "0.12:00:00",
+                          "retry": 0,
+                          "retryIntervalInSeconds": 30,
+                          "secureInput": false,
+                          "secureOutput": false
+                        },
+                        "name": "Copy txt data",
+                        "dependsOn": []
+                      }
+                    ]
+                  }
+                ],
+                "defaultActivities": [
+                  {
+                    "type": "SetVariable",
+                    "typeProperties": {
+                      "variableName": "TempCount",
+                      "value": {
+                        "value": "@add(variables('Count'),1)",
+                        "type": "Expression"
+                      }
+                    },
+                    "policy": {
+                      "secureInput": false,
+                      "secureOutput": false
+                    },
+                    "name": "Set TempCount variable",
+                    "dependsOn": []
+                  },
+                  {
+                    "type": "SetVariable",
+                    "typeProperties": {
+                      "variableName": "Count",
+                      "value": {
+                        "value": "@variables('TempCount')",
+                        "type": "Expression"
+                      }
+                    },
+                    "policy": {
+                      "secureInput": false,
+                      "secureOutput": false
+                    },
+                    "name": "Set Count variable",
+                    "dependsOn": [
+                      {
+                        "activity": "Set TempCount variable",
+                        "dependencyConditions": [
+                          "Succeeded"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "name": "Segregate",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "Loop",
+        "dependsOn": [
+          {
+            "activity": "Files Info",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "GetMetadata",
+        "typeProperties": {
+          "datasetSettings": {
+            "type": "Binary",
+            "typeProperties": {
+              "location": {
+                "type": "AzureBlobFSLocation",
+                "fileSystem": "source",
+                "folderPath": "Different Types of files"
+              }
+            },
+            "externalReferences": {
+              "connection": "8a6f054d-05a6-4036-b23a-45f0ede2f245"
+            },
+            "annotations": []
+          },
+          "fieldList": [
+            "childItems",
+            "itemName",
+            "itemType"
+          ],
+          "storeSettings": {
+            "type": "AzureBlobFSReadSettings",
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {
+            "type": "BinaryReadSettings"
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Files Info",
+        "dependsOn": []
+      }
+    ],
+    "variables": {
+      "Count": {
+        "type": "Integer",
+        "defaultValue": 0
+      },
+      "TempCount": {
+        "type": "Integer"
+      }
+    }
+  }
+}

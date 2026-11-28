@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Ingest data from azure sql database"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2026d92f-97a8-94f8-40d4-0e7c59b28d45"
+  }
+}

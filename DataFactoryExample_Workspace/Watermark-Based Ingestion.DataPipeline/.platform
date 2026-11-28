@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Watermark-Based Ingestion"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b17846f8-5c40-894a-4d40-98d8c331ef1f"
+  }
+}

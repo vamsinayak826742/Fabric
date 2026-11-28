@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Multiple Files Copy Activity Pipeline_Lookup_Activity"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e1944b89-04f8-a272-4481-f5ef179dbfd8"
+  }
+}

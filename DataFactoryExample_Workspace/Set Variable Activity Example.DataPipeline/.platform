@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Set Variable Activity Example"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0721616d-a634-8cd3-483c-f71be2c16ad9"
+  }
+}

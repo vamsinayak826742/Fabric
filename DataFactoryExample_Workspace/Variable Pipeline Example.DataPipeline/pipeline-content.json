@@ -1,0 +1,33 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "Variable Example",
+        "type": "SetVariable",
+        "dependsOn": [],
+        "policy": {
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "variableName": "EmployeeNameVar",
+          "value": {
+            "value": "@pipeline().parameters.EmployeeName",
+            "type": "Expression"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "EmployeeName": {
+        "type": "string"
+      }
+    },
+    "variables": {
+      "EmployeeNameVar": {
+        "type": "String",
+        "defaultValue": "Vamsi"
+      }
+    }
+  }
+}

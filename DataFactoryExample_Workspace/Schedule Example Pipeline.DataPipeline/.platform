@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Schedule Example Pipeline"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "98ea9950-73fd-9f40-4075-577dd3ac0871"
+  }
+}

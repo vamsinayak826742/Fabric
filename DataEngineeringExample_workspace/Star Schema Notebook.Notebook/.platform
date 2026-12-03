@@ -1,11 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
-    "type": "Lakehouse",
-    "displayName": "DE_Lakehouse"
+    "type": "Notebook",
+    "displayName": "Star Schema Notebook"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "bc694728-42e6-a982-4d6f-374b362d2811"
+    "logicalId": "d5cd9587-e3d6-b005-4c89-e070fe0ff966"
   }
 }

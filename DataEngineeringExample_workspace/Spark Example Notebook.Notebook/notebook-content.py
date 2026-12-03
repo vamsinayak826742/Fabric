@@ -8,12 +8,12 @@
 # META   },
 # META   "dependencies": {
 # META     "lakehouse": {
-# META       "default_lakehouse": "362d2811-374b-4d6f-a982-42e6bc694728",
-# META       "default_lakehouse_name": "DE_Lakehouse",
-# META       "default_lakehouse_workspace_id": "6fd8eeec-e918-4daf-813d-e62cae472f73",
+# META       "default_lakehouse": "8b100483-0da3-4e9d-98b0-1a56054efdc2",
+# META       "default_lakehouse_name": "DF_Lakehouse",
+# META       "default_lakehouse_workspace_id": "a45b5a05-c0ba-4c9f-9c79-2d38cea66beb",
 # META       "known_lakehouses": [
 # META         {
-# META           "id": "362d2811-374b-4d6f-a982-42e6bc694728"
+# META           "id": "8b100483-0da3-4e9d-98b0-1a56054efdc2"
 # META         }
 # META       ]
 # META     }
@@ -22,7 +22,17 @@
 
 # MARKDOWN ********************
 
-# #Sales order data Exploration
+# # **Sales order data Exploration**
+
+# CELL ********************
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
 
 # CELL ********************
 
@@ -40,7 +50,7 @@ orderSchema = StructType([
     StructField("Tax", FloatType())
 ])
 
-df = spark.read.format("csv").schema(orderSchema).load("Files/orders/*.csv")
+df = spark.read.format("csv").schema(orderSchema).load("Files/Orders/*.csv")
 
 display(df)
 

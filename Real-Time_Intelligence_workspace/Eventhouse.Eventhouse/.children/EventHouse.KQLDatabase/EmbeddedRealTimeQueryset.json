@@ -1,0 +1,22 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "cdaa7c2c-93b5-4ba8-9a9e-3286b3717301",
+        "clusterUri": "https://trd-sexz8bxnbc0rjqgf7w.z2.kusto.fabric.microsoft.com",
+        "type": "Fabric",
+        "databaseItemId": "76ca37f5-58a2-45a1-80af-ec1753cae5c0"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "5aff3e21-af4a-41a4-88b7-1b5d51ffb411",
+        "content": "//***********************************************************************************************************\n// Here are two articles to help you get started with KQL:\n// KQL reference guide - https://aka.ms/KQLguide\n// SQL - KQL conversions - https://aka.ms/sqlcheatsheet\n//***********************************************************************************************************\n\n// Use \"take\" to view a sample number of records in the table and check the data.\nBicycle\n| take 100\n\nBicycle\n| summarize avgBikes = avg(todouble(No_Bikes)) by Neighbourhood\n| project Neighbourhood, avgBikes\n\n\n\n",
+        "title": "Tab",
+        "dataSourceId": "cdaa7c2c-93b5-4ba8-9a9e-3286b3717301"
+      }
+    ],
+    "querysetType": "Embedded"
+  }
+}

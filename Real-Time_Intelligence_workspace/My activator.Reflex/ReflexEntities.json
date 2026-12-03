@@ -1,0 +1,155 @@
+[
+  {
+    "uniqueIdentifier": "f793c54f-0547-4bb9-b69f-5590f5072434",
+    "payload": {
+      "name": "Bicycles Dashboard",
+      "description": "Container Description",
+      "type": "kqlQueries"
+    },
+    "type": "container-v1"
+  },
+  {
+    "uniqueIdentifier": "efb839e8-15ca-45e7-b9f3-bee2f06b0dac",
+    "payload": {
+      "name": "EventHouse event",
+      "runSettings": {
+        "isStopped": false,
+        "executionIntervalInSeconds": 300
+      },
+      "query": {
+        "queryString": "Bicycle\r\n| summarize\r\n    AvgBikes = avg(todouble(No_Bikes)),\r\n    AvgEmptyDocks = avg(todouble(No_Empty_Docks))\r\n    by BikepointID, Street\r\n| project BikepointID, Street, AvgBikes, AvgEmptyDocks"
+      },
+      "eventhouseItem": {
+        "itemId": "53cae5c0-ec17-80af-45a1-58a276ca37f5",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemType": "KustoDatabase"
+      },
+      "queryParameters": [],
+      "metadata": {
+        "workspaceId": "3f6452e8-1043-457e-b7e5-c313a578ea49",
+        "dashboardId": "8496745d-f8ff-4ec5-98ba-78ffb867d4ab",
+        "visualId": "f159d91e-091c-4e37-9db1-8171d24be1af"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "f793c54f-0547-4bb9-b69f-5590f5072434"
+      }
+    },
+    "type": "kqlSource-v1"
+  },
+  {
+    "uniqueIdentifier": "4001cf72-5894-4a96-81c7-96af26c2b857",
+    "payload": {
+      "name": "EventHouse event",
+      "parentContainer": {
+        "targetUniqueIdentifier": "f793c54f-0547-4bb9-b69f-5590f5072434"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"6d0dd74e-a51f-4a9d-a8ce-ceed45d4d159\",\"name\":\"SourceEventStep\",\"rows\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"efb839e8-15ca-45e7-b9f3-bee2f06b0dac\"}],\"kind\":\"SourceReference\",\"name\":\"SourceSelector\"}]}],\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "b5acb938-48cf-43d2-9d5a-39dd9f6c5809",
+    "payload": {
+      "name": "AvgEmptyDocks",
+      "parentContainer": {
+        "targetUniqueIdentifier": "f793c54f-0547-4bb9-b69f-5590f5072434"
+      },
+      "definition": {
+        "type": "Object"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "b60cc164-94f8-4e9f-9c76-fbdace32e304",
+    "payload": {
+      "name": "AvgEmptyDocks",
+      "parentObject": {
+        "targetUniqueIdentifier": "b5acb938-48cf-43d2-9d5a-39dd9f6c5809"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "f793c54f-0547-4bb9-b69f-5590f5072434"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"b51e0a47-fc1b-40db-918e-45d512bc9b39\",\"name\":\"IdPartStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"IdentityPartAttribute\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "36d66eca-1311-444b-a8ab-eb0b8f1d1938",
+    "payload": {
+      "name": "AvgEmptyDocks",
+      "parentObject": {
+        "targetUniqueIdentifier": "b5acb938-48cf-43d2-9d5a-39dd9f6c5809"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "f793c54f-0547-4bb9-b69f-5590f5072434"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"d289eb44-faf9-4be8-a89c-51a78b1400ce\",\"name\":\"IdStructureStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"b60cc164-94f8-4e9f-9c76-fbdace32e304\"}],\"kind\":\"AttributeReference\",\"name\":\"idPart\",\"type\":\"complex\"}],\"kind\":\"IdPart\",\"name\":\"IdPart\"}]}],\"templateId\":\"IdentityTupleAttribute\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "52359ea0-ecba-46fe-a68c-74ab9189ad2b",
+    "payload": {
+      "name": "EventHouse event",
+      "parentObject": {
+        "targetUniqueIdentifier": "b5acb938-48cf-43d2-9d5a-39dd9f6c5809"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "f793c54f-0547-4bb9-b69f-5590f5072434"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"fc7d6120-7ded-4b3f-9fd5-4c1952814978\",\"name\":\"SplitEventStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"4001cf72-5894-4a96-81c7-96af26c2b857\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"AvgEmptyDocks\"},{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"b60cc164-94f8-4e9f-9c76-fbdace32e304\"}],\"kind\":\"AttributeReference\",\"name\":\"idPart\",\"type\":\"complex\"}],\"kind\":\"FieldIdMapping\",\"name\":\"FieldIdMapping\"},{\"arguments\":[{\"name\":\"isAuthoritative\",\"type\":\"boolean\",\"value\":true}],\"kind\":\"EventOptions\",\"name\":\"SplitEventOptions\"}]}],\"templateId\":\"SplitEvent\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "eae64bca-8918-4293-8f77-a8f34cc1a25f",
+    "payload": {
+      "name": "AvgBikes",
+      "parentObject": {
+        "targetUniqueIdentifier": "b5acb938-48cf-43d2-9d5a-39dd9f6c5809"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "f793c54f-0547-4bb9-b69f-5590f5072434"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"3f817b5d-207b-42f7-91e8-37e37417cf33\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"52359ea0-ecba-46fe-a68c-74ab9189ad2b\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"AvgBikes\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"c04aed93-f33e-4daf-b359-265f222d40e3\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "69c8b4e1-1975-4fbe-a5fe-e957cecff5cc",
+    "payload": {
+      "name": "Available Cycle docks",
+      "parentObject": {
+        "targetUniqueIdentifier": "b5acb938-48cf-43d2-9d5a-39dd9f6c5809"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "f793c54f-0547-4bb9-b69f-5590f5072434"
+      },
+      "definition": {
+        "type": "Rule",
+        "instance": "{\"templateId\":\"AttributeTrigger\",\"templateVersion\":\"1.3.1\",\"steps\":[{\"name\":\"ScalarSelectStep\",\"id\":\"9b44f50d-a54c-4b4f-997b-342132f1815b\",\"rows\":[{\"name\":\"AttributeSelector\",\"kind\":\"Attribute\",\"arguments\":[{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"eae64bca-8918-4293-8f77-a8f34cc1a25f\"}],\"name\":\"attribute\"}]}]},{\"name\":\"ScalarDetectStep\",\"id\":\"be5a38a5-b26f-42a0-92f7-57a538c4f089\",\"rows\":[{\"name\":\"AnyValueChange\",\"kind\":\"AnyValueChange\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Changes\"}]},{\"name\":\"OccurrenceOption\",\"kind\":\"EachTime\",\"arguments\":[]}]},{\"name\":\"ActStep\",\"id\":\"0e88f753-c35f-4b95-9165-11b012e14891\",\"rows\":[{\"name\":\"EmailBinding\",\"kind\":\"EmailMessage\",\"arguments\":[{\"name\":\"messageLocale\",\"type\":\"string\",\"value\":\"en-us\"},{\"name\":\"sentTo\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"VamsiNayak@banavathuvamsinayak72gmail.onmicrosoft.com\"}]},{\"name\":\"copyTo\",\"type\":\"array\",\"values\":[]},{\"name\":\"bCCTo\",\"type\":\"array\",\"values\":[]},{\"name\":\"subject\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"Activator alert Available Cycle docks\"}]},{\"name\":\"headline\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"The condition for 'Available Cycle docks' has been met\"}]},{\"name\":\"optionalMessage\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"\"}]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[]}]}]}]}",
+        "settings": {
+          "shouldRun": false,
+          "shouldApplyRuleOnUpdate": false
+        }
+      }
+    },
+    "type": "timeSeriesView-v1"
+  }
+]

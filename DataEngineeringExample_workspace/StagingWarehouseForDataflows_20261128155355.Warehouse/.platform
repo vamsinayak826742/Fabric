@@ -1,11 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
-    "type": "Dataflow",
-    "displayName": "Orders Dataflow"
+    "type": "Warehouse",
+    "displayName": "StagingWarehouseForDataflows_20261128155355"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "36a9dfe9-edd2-96d7-4d75-9e1507128891"
+    "logicalId": "0f4a0e17-2a19-b230-40bf-c60593410542"
   }
 }

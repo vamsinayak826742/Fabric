@@ -1,11 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
-    "type": "CopyJob",
-    "displayName": "SQLServer_Customer_CDC"
+    "type": "Notebook",
+    "displayName": "Notebook 1",
+    "description": "New notebook"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "90b6ba93-8112-979d-466d-f12dcbb0a35d"
+    "logicalId": "6a4da740-e3be-bfb6-48d3-3bb77d6f35ed"
   }
 }

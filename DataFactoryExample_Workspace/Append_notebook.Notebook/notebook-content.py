@@ -22,21 +22,35 @@
 
 # CELL ********************
 
-# Read Sales 2016
-df_sales_2016 = spark.read.format("csv") \
-    .option("header", "true") \
-    .option("inferSchema", "true") \
-    .load("Files/CopyMultipleFiles_parameters/AdventureWorks_Sales_2016.csv")
+sales2020 = spark.read.format("csv").option("header","true").load("Files/AdventureWorks Files/AdventureWorks Raw Data/AdventureWorks Sales Data 2020.csv")
+# df now is a Spark DataFrame containing CSV data from "Files/AdventureWorks Files/AdventureWorks Raw Data/AdventureWorks Sales Data 2020.csv".
+display(sales2020)
 
-# Read Sales 2017
-df_sales_2017 = spark.read.format("csv") \
-    .option("header", "true") \
-    .option("inferSchema", "true") \
-    .load("Files/CopyMultipleFiles_parameters/AdventureWorks_Sales_2017.csv")
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+sales2021 = spark.read.format("csv").option("header","true").load("Files/AdventureWorks Files/AdventureWorks Raw Data/AdventureWorks Sales Data 2021.csv")
+# df now is a Spark DataFrame containing CSV data from "Files/AdventureWorks Files/AdventureWorks Raw Data/AdventureWorks Sales Data 2021.csv".
+display(sales2021)
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
 
 # Display data
-display(df_sales_2016)
-display(df_sales_2017)
+display(sales2020)
+display(sales2021)
 
 # METADATA ********************
 
@@ -48,8 +62,8 @@ display(df_sales_2017)
 # CELL ********************
 
 # Append 2016 and 2017 data
-df_sales_combined = df_sales_2016.unionByName(
-    df_sales_2017
+df_sales_combined = sales2020.unionByName(
+    sales2021
 )
 
 display(df_sales_combined)
@@ -67,7 +81,7 @@ df_sales_combined.write \
     .format("delta") \
     .mode("overwrite") \
     .option("overwriteSchema", "true") \
-    .saveAsTable("Append_Notebook")
+    .saveAsTable("Append_Notebook_Sales_2020_2021")
 
 # METADATA ********************
 
@@ -78,12 +92,12 @@ df_sales_combined.write \
 
 # CELL ********************
 
-df_result = spark.table("Append_Notebook")
+df_result = spark.table("Append_Notebook_Sales_2020_2021")
 
 display(df_result)
 
-print("2016 Records:", df_sales_2016.count())
-print("2017 Records:", df_sales_2017.count())
+print("2016 Records:", sales2020.count())
+print("2017 Records:", sales2021.count())
 print("Combined Records:", df_result.count())
 
 # METADATA ********************

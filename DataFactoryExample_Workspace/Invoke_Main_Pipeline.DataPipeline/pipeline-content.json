@@ -11,7 +11,7 @@
           "operationType": "InvokeFabricPipeline"
         },
         "externalReferences": {
-          "connection": "961a5a18-14ec-4a12-b541-874160f06a23"
+          "connection": "72663cbf-cf95-4767-aef3-07720cdfbe79"
         },
         "policy": {
           "timeout": "0.12:00:00",
@@ -33,7 +33,7 @@
           "operationType": "InvokeFabricPipeline"
         },
         "externalReferences": {
-          "connection": "961a5a18-14ec-4a12-b541-874160f06a23"
+          "connection": "72663cbf-cf95-4767-aef3-07720cdfbe79"
         },
         "policy": {
           "timeout": "0.12:00:00",

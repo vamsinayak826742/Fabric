@@ -22,23 +22,22 @@
 
 # CELL ********************
 
-from pyspark.sql import SparkSession
-from pyspark.sql.functions import *
+Product_Categories = spark.read.format("csv").option("header","true").load("Files/AdventureWorks Files/AdventureWorks Raw Data/AdventureWorks Product Categories Lookup.csv")
+# df now is a Spark DataFrame containing CSV data from "Files/AdventureWorks Files/AdventureWorks Raw Data/AdventureWorks Product Categories Lookup.csv".
+display(Product_Categories)
 
-# Read Product Categories
-df_categories = spark.read.format("csv") \
-    .option("header", "true") \
-    .option("inferSchema", "true") \
-    .load("Files/CopyMultipleFiles_parameters/AdventureWorks_Product_Categories.csv")
+# METADATA ********************
 
-# Read Product Subcategories
-df_subcategories = spark.read.format("csv") \
-    .option("header", "true") \
-    .option("inferSchema", "true") \
-    .load("Files/CopyMultipleFiles_parameters/AdventureWorks_Product_Subcategories.csv")
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
 
-display(df_categories)
-display(df_subcategories)
+# CELL ********************
+
+Product_Subcategories = spark.read.format("csv").option("header","true").load("Files/AdventureWorks Files/AdventureWorks Raw Data/AdventureWorks Product Subcategories Lookup.csv")
+# df now is a Spark DataFrame containing CSV data from "Files/AdventureWorks Files/AdventureWorks Raw Data/AdventureWorks Product Subcategories Lookup.csv".
+display(Product_Subcategories)
 
 # METADATA ********************
 
@@ -52,8 +51,8 @@ display(df_subcategories)
 from pyspark.sql.functions import col
 
 # Create aliases
-cat = df_categories.alias("cat")
-sub = df_subcategories.alias("sub")
+cat = Product_Categories.alias("cat")
+sub = Product_Subcategories.alias("sub")
 
 # Join using ProductCategoryKey
 df_merged = cat.join(
@@ -87,7 +86,7 @@ df_merged.write \
     .format("delta") \
     .mode("overwrite") \
     .option("overwriteSchema", "true") \
-    .saveAsTable("Merge_Notebook")
+    .saveAsTable("Merge_Notebook_Sales_2020_2021")
 
 # METADATA ********************
 
@@ -98,7 +97,7 @@ df_merged.write \
 
 # CELL ********************
 
-df_result = spark.table("Merge_Notebook")
+df_result = spark.table("Merge_Notebook_Sales_2020_2021")
 
 display(df_result)
 

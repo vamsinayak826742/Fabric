@@ -9,8 +9,8 @@
             "typeProperties": {
               "location": {
                 "type": "LakehouseLocation",
-                "folderPath": "CopyMultipleFiles_LookupActivity/AdventureWorks_Calendar",
-                "fileName": "AdventureWorks_Calendar.csv"
+                "folderPath": "AdventureWorks Files/AdventureWorks Raw Data",
+                "fileName": "AdventureWorks Calendar Lookup.csv"
               },
               "columnDelimiter": ",",
               "quoteChar": "\"",
@@ -43,7 +43,7 @@
             "structure"
           ],
           "storeSettings": {
-            "type": "LakehouseReadSettings",
+            "type": "AzureBlobStorageReadSettings",
             "enablePartitionDiscovery": false
           },
           "formatSettings": {

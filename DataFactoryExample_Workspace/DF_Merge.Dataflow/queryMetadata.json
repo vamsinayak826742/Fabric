@@ -7,31 +7,31 @@
   "queryGroups": [],
   "documentLocale": "en-US",
   "queriesMetadata": {
-    "AdventureWorks_Product_Categories csv": {
-      "queryId": "882020ae-19e5-4e47-9ece-cd0a00d940ba",
-      "queryName": "AdventureWorks_Product_Categories csv"
-    },
-    "AdventureWorks_Product_Subcategories csv": {
-      "queryId": "e5953d09-ab2d-40a4-bbef-abcd0d7e9344",
-      "queryName": "AdventureWorks_Product_Subcategories csv"
-    },
     "Merge": {
-      "queryId": "2dd19bb3-403f-4269-888d-c2eb6c0f2c7c",
+      "queryId": "025ed6b4-9201-470b-8aa1-cab7fc9c562d",
       "queryName": "Merge",
       "loadEnabled": false
     },
     "Merge_DataDestination": {
-      "queryId": "9fa45a6e-29b9-494c-ad3b-caf5035b9c75",
+      "queryId": "bc1808ac-3463-41ac-b8e7-9b59883c04a9",
       "queryName": "Merge_DataDestination",
       "isHidden": true,
       "loadEnabled": false
+    },
+    "Product Categories": {
+      "queryId": "ba5c6867-4308-4072-9f79-44b952f9ad68",
+      "queryName": "Product Categories"
+    },
+    "Product Subcategories": {
+      "queryId": "577fb01b-af89-41bf-abbc-b63a6562d296",
+      "queryName": "Product Subcategories"
     }
   },
   "connections": [
     {
       "path": "Lakehouse",
       "kind": "Lakehouse",
-      "connectionId": "{\"ClusterId\":\"32f18a1d-7379-44dc-9ef8-f0b44d2967e4\",\"DatasourceId\":\"1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d\"}"
+      "connectionId": "{\"ClusterId\":\"32f18a1d-7379-44dc-9ef8-f0b44d2967e4\",\"DatasourceId\":\"7c7abd30-07cd-490e-8fa0-082b3527470a\"}"
     }
   ]
 }

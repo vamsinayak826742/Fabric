@@ -17,7 +17,7 @@
               },
               "schema": [],
               "externalReferences": {
-                "connection": "3b415557-8c83-48f5-bcfe-020bbc92c1d3"
+                "connection": "92812c0e-2ef1-45da-876e-b8cc0cb140ba"
               },
               "annotations": []
             }
@@ -32,7 +32,7 @@
               "type": "LakehouseTable",
               "typeProperties": {
                 "schema": "",
-                "table": "Employee"
+                "table": "Employee_Stage"
               },
               "schema": [],
               "connectionSettings": {
@@ -45,7 +45,7 @@
                     "rootFolder": "Tables"
                   },
                   "externalReferences": {
-                    "connection": "1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d"
+                    "connection": "7c7abd30-07cd-490e-8fa0-082b3527470a"
                   },
                   "annotations": []
                 }

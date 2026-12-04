@@ -40,7 +40,7 @@
               "fileExtension": ".txt"
             },
             "storeSettings": {
-              "type": "AzureBlobStorageWriteSettings"
+              "type": "LakehouseWriteSettings"
             },
             "datasetSettings": {
               "type": "DelimitedText",
@@ -48,7 +48,7 @@
                 "location": {
                   "type": "LakehouseLocation",
                   "folderPath": "static_copy",
-                  "fileName": "AdventureWorks_Calendar.csv"
+                  "fileName": "Calendar.csv"
                 },
                 "columnDelimiter": ",",
                 "quoteChar": "\"",
@@ -66,7 +66,7 @@
                     "rootFolder": "Files"
                   },
                   "externalReferences": {
-                    "connection": "1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d"
+                    "connection": "7c7abd30-07cd-490e-8fa0-082b3527470a"
                   },
                   "annotations": []
                 }

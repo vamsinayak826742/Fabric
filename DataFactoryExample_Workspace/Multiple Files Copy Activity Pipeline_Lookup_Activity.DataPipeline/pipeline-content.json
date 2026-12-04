@@ -10,35 +10,21 @@
               "type": "JsonReadSettings"
             },
             "storeSettings": {
-              "type": "LakehouseReadSettings",
-              "recursive": true,
-              "enablePartitionDiscovery": false
+              "type": "HttpReadSettings",
+              "requestMethod": "GET"
             }
           },
           "datasetSettings": {
             "type": "Json",
             "typeProperties": {
               "location": {
-                "type": "LakehouseLocation",
-                "folderPath": "Script",
-                "fileName": "git.json"
+                "type": "HttpServerLocation",
+                "relativeUrl": "anshlambagit/Fabric-Tutorial/refs/heads/main/Data/git.json"
               }
             },
             "schema": {},
-            "connectionSettings": {
-              "name": "DF_Lakehouse",
-              "properties": {
-                "type": "Lakehouse",
-                "typeProperties": {
-                  "artifactId": "054efdc2-1a56-98b0-4e9d-0da38b100483",
-                  "workspaceId": "00000000-0000-0000-0000-000000000000",
-                  "rootFolder": "Files"
-                },
-                "externalReferences": {
-                  "connection": "1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d"
-                },
-                "annotations": []
-              }
+            "externalReferences": {
+              "connection": "44532477-8e54-413a-9f3e-7aca3459ea6d"
             },
             "annotations": []
           },
@@ -103,7 +89,7 @@
                       "location": {
                         "type": "LakehouseLocation",
                         "folderPath": {
-                          "value": "@concat('CopyMultipleFiles_LookupActivity/', item().p_sink_folder)",
+                          "value": "@concat('CopyMultipleFiles/', item().p_sink_folder)",
                           "type": "Expression"
                         },
                         "fileName": {
@@ -122,7 +108,7 @@
                           "rootFolder": "Files"
                         },
                         "externalReferences": {
-                          "connection": "1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d"
+                          "connection": "7c7abd30-07cd-490e-8fa0-082b3527470a"
                         },
                         "annotations": []
                       }

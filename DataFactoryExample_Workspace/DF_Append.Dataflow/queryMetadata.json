@@ -7,31 +7,35 @@
   "queryGroups": [],
   "documentLocale": "en-US",
   "queriesMetadata": {
-    "AdventureWorks_Sales_2016 csv": {
-      "queryId": "4a2c47ec-aae5-4ca5-be68-5874f81a526e",
-      "queryName": "AdventureWorks_Sales_2016 csv"
-    },
-    "AdventureWorks_Sales_2017 csv": {
-      "queryId": "389b49da-22a8-48e0-a227-c0804863d872",
-      "queryName": "AdventureWorks_Sales_2017 csv"
-    },
     "Append": {
-      "queryId": "5970d6cf-2b63-4f33-b17c-dafef89fd2d2",
+      "queryId": "ec3d47ba-1a90-46f5-8e80-76e6798d671f",
       "queryName": "Append",
       "loadEnabled": false
     },
     "Append_DataDestination": {
-      "queryId": "6ccdf655-f9a2-492a-b4fd-154541f52e6a",
+      "queryId": "361573c9-fa02-4e18-a570-b52f1ee15e48",
       "queryName": "Append_DataDestination",
       "isHidden": true,
       "loadEnabled": false
+    },
+    "Sales2020": {
+      "queryId": "9330ed29-ae56-4640-b8c4-21493a75f4ca",
+      "queryName": "Sales2020"
+    },
+    "Sales2021": {
+      "queryId": "327356c9-efe0-466e-bf2d-f294ed383560",
+      "queryName": "Sales2021"
+    },
+    "Sales2022": {
+      "queryId": "99e2c528-40ae-41ea-9151-e900c1afaa0b",
+      "queryName": "Sales2022"
     }
   },
   "connections": [
     {
       "path": "Lakehouse",
       "kind": "Lakehouse",
-      "connectionId": "{\"ClusterId\":\"32f18a1d-7379-44dc-9ef8-f0b44d2967e4\",\"DatasourceId\":\"1bcf5254-7aed-46d1-af8d-ff12b8d6bc6d\"}"
+      "connectionId": "{\"ClusterId\":\"32f18a1d-7379-44dc-9ef8-f0b44d2967e4\",\"DatasourceId\":\"7c7abd30-07cd-490e-8fa0-082b3527470a\"}"
     }
   ]
 }
